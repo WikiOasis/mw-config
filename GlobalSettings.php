@@ -167,17 +167,10 @@ if ( $wi->isExtensionActive( 'PortableInfobox' ) ) {
 	$wgParserMigrationEnableParsoidArticlePages = false;
 }
 
-// ParserMigration 1.46+ renamed EnableParsoidDiscussionTools to EnableParsoidTalkPages and
-// added separate mobile switches (both defaulting to true), so the ManageWiki toggles were
-// no longer read. Keep the existing ManageWiki keys and map them onto the new names.
 $wgParserMigrationEnableParsoidTalkPages = $wgParserMigrationEnableParsoidDiscussionTools ?? false;
 $wgParserMigrationEnableParsoidMobileTalkPages = $wgParserMigrationEnableParsoidTalkPages;
 $wgParserMigrationEnableParsoidMobileArticlePages = $wgParserMigrationEnableParsoidArticlePages ?? false;
 
-// MediaWiki 1.47 makes Parsoid the default parser for everything (including links updates and
-// jobs). Keep the legacy parser as the default so ParserMigration stays the per-wiki switch,
-// and keep legacy and Parsoid output in separate parser caches as 1.46 did, so upgrading
-// doesn't effectively invalidate the cache. Both are ignored on 1.46.
 $wgUseParsoidParser = false;
 $wgSplitParsoidParserCache = true;
 

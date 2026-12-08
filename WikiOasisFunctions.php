@@ -69,6 +69,8 @@ class WikiOasisFunctions {
 		'stable' => '1.46',
 	];
 
+	public const NEW_WIKI_VERSION = '1.47';
+
 	public const SUFFIXES = [
 		'wiki' => self::ALLOWED_DOMAINS['default'],
 		'wikibeta' => self::ALLOWED_DOMAINS['beta'],
@@ -1068,7 +1070,7 @@ class WikiOasisFunctions {
 			->fetchField();
 
 		$extraData = json_decode( $extra ?: '[]', true ) ?: [];
-		$extraData['mediawiki-version'] = self::MEDIAWIKI_VERSIONS['stable'];
+		$extraData['mediawiki-version'] = self::NEW_WIKI_VERSION;
 
 		$dbw->newUpdateQueryBuilder()
 			->update( 'cw_wikis' )
