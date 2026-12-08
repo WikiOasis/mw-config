@@ -65,8 +65,8 @@ class WikiOasisFunctions {
 
 	public const MEDIAWIKI_VERSIONS = [
 		'alpha' => '1.47',
-		'beta' => '1.46',
-		'stable' => '1.46',
+		'beta' => '1.47',
+		'stable' => '1.47',
 	];
 
 	public const NEW_WIKI_VERSION = '1.47';
