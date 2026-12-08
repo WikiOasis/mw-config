@@ -90,6 +90,7 @@ $wgParsoidCacheConfig = [
 	'StashDuration' => 24 * 60 * 60,
 	// cache all
 	'CacheThresholdTime' => 0.0,
+	// 1.46 only: removed in 1.47 along with ParsoidCachePrewarmJob
 	'WarmParsoidParserCache' => true,
 ];
 

@@ -83,6 +83,10 @@ if (
 require_once "/srv/mediawiki/config/features/Experiments.php";
 require_once "/srv/mediawiki/config/features/Safety.php";
 
+// New wikis are created on the stable version (see WikiOasisFunctions::onCreateWikiCreation),
+// so their schema must come from that version's tree.
+$wmgStableVersionPath = '/srv/mediawiki/versions/' . WikiOasisFunctions::MEDIAWIKI_VERSIONS['stable'];
+
 $wgConf->settings += [
 	'wgAuthenticationTokenVersion' => [
 		'default' => '1',
@@ -1014,22 +1018,22 @@ $wgConf->settings += [
 	],
 	'wgCreateWikiSQLFiles' => [
 		'default' => [
-			"/srv/mediawiki/versions/1.46/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/AbuseFilter/db_patches/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/AntiSpoof/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/BetaFeatures/sql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CheckUser/schema/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CheckUser/schema/mysql/tables-virtual-checkuser-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CentralNotice/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/DataDump/sql/data_dump.sql",
-			"/srv/mediawiki/versions/1.46/extensions/Echo/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/GlobalBlocking/sql/mysql/tables-generated-global_block_whitelist.sql",
-			# "/srv/mediawiki/versions/1.46/extensions/LoginNotify/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/OATHAuth/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/OAuth/schema/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/MediaModeration/schema/mysql/tables-generated.sql",
-			// "/srv/mediawiki/versions/1.46/extensions/RottenLinks/sql/rottenlinks.sql",
-			//"/srv/mediawiki/versions/1.46/extensions/UrlShortener/schemas/tables-generated.sql",
+			"$wmgStableVersionPath/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/AbuseFilter/db_patches/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/AntiSpoof/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/BetaFeatures/sql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/CheckUser/schema/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/CheckUser/schema/mysql/tables-virtual-checkuser-generated.sql",
+			"$wmgStableVersionPath/extensions/CentralNotice/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/DataDump/sql/data_dump.sql",
+			"$wmgStableVersionPath/extensions/Echo/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/GlobalBlocking/sql/mysql/tables-generated-global_block_whitelist.sql",
+			# "$wmgStableVersionPath/extensions/LoginNotify/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/OATHAuth/sql/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/OAuth/schema/mysql/tables-generated.sql",
+			"$wmgStableVersionPath/extensions/MediaModeration/schema/mysql/tables-generated.sql",
+			// "$wmgStableVersionPath/extensions/RottenLinks/sql/rottenlinks.sql",
+			//"$wmgStableVersionPath/extensions/UrlShortener/schemas/tables-generated.sql",
 		],
 	],
 	'wgCreateWikiStateDays' => [

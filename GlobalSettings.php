@@ -167,6 +167,13 @@ if ( $wi->isExtensionActive( 'PortableInfobox' ) ) {
 	$wgParserMigrationEnableParsoidArticlePages = false;
 }
 
+// MediaWiki 1.47 makes Parsoid the default parser for everything (including links updates and
+// jobs). Keep the legacy parser as the default so ParserMigration stays the per-wiki switch,
+// and keep legacy and Parsoid output in separate parser caches as 1.46 did, so upgrading
+// doesn't effectively invalidate the cache. Both are ignored on 1.46.
+$wgUseParsoidParser = false;
+$wgSplitParsoidParserCache = true;
+
 if ( $wi->isExtensionActive( 'RatePage' ) ) {
 	$wgRPUseMMVModule = false;
 }
