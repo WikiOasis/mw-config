@@ -83,6 +83,8 @@ if (
 require_once "/srv/mediawiki/config/features/Experiments.php";
 require_once "/srv/mediawiki/config/features/Safety.php";
 
+$wmgNewWikiVersionPath = WikiOasisFunctions::MEDIAWIKI_DIRECTORY . '/' . WikiOasisFunctions::NEW_WIKI_VERSION;
+
 $wgConf->settings += [
 	'wgAuthenticationTokenVersion' => [
 		'default' => '1',
@@ -1014,22 +1016,22 @@ $wgConf->settings += [
 	],
 	'wgCreateWikiSQLFiles' => [
 		'default' => [
-			"/srv/mediawiki/versions/1.46/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/AbuseFilter/db_patches/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/AntiSpoof/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/BetaFeatures/sql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CheckUser/schema/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CheckUser/schema/mysql/tables-virtual-checkuser-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/CentralNotice/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/DataDump/sql/data_dump.sql",
-			"/srv/mediawiki/versions/1.46/extensions/Echo/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/GlobalBlocking/sql/mysql/tables-generated-global_block_whitelist.sql",
-			# "/srv/mediawiki/versions/1.46/extensions/LoginNotify/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/OATHAuth/sql/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/OAuth/schema/mysql/tables-generated.sql",
-			"/srv/mediawiki/versions/1.46/extensions/MediaModeration/schema/mysql/tables-generated.sql",
-			// "/srv/mediawiki/versions/1.46/extensions/RottenLinks/sql/rottenlinks.sql",
-			//"/srv/mediawiki/versions/1.46/extensions/UrlShortener/schemas/tables-generated.sql",
+			"$wmgNewWikiVersionPath/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/AbuseFilter/db_patches/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/AntiSpoof/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/BetaFeatures/sql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/CheckUser/schema/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/CheckUser/schema/mysql/tables-virtual-checkuser-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/CentralNotice/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/DataDump/sql/data_dump.sql",
+			"$wmgNewWikiVersionPath/extensions/Echo/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/GlobalBlocking/sql/mysql/tables-generated-global_block_whitelist.sql",
+			# "$wmgNewWikiVersionPath/extensions/LoginNotify/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/OATHAuth/sql/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/OAuth/schema/mysql/tables-generated.sql",
+			"$wmgNewWikiVersionPath/extensions/MediaModeration/schema/mysql/tables-generated.sql",
+			// "$wmgNewWikiVersionPath/extensions/RottenLinks/sql/rottenlinks.sql",
+			//"$wmgNewWikiVersionPath/extensions/UrlShortener/schemas/tables-generated.sql",
 		],
 	],
 	'wgCreateWikiStateDays' => [

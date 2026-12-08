@@ -167,6 +167,13 @@ if ( $wi->isExtensionActive( 'PortableInfobox' ) ) {
 	$wgParserMigrationEnableParsoidArticlePages = false;
 }
 
+$wgParserMigrationEnableParsoidTalkPages = $wgParserMigrationEnableParsoidDiscussionTools ?? false;
+$wgParserMigrationEnableParsoidMobileTalkPages = $wgParserMigrationEnableParsoidTalkPages;
+$wgParserMigrationEnableParsoidMobileArticlePages = $wgParserMigrationEnableParsoidArticlePages ?? false;
+
+$wgUseParsoidParser = false;
+$wgSplitParsoidParserCache = true;
+
 if ( $wi->isExtensionActive( 'RatePage' ) ) {
 	$wgRPUseMMVModule = false;
 }
