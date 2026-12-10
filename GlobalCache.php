@@ -95,6 +95,7 @@ $wgManageWikiServers = [
 	  'mw-us-east-012.ovvin.wonet:80',
 	  'mw-us-east-021.ovvin.wonet:80',
 	  'mw-us-east-022.ovvin.wonet:80',
+      'staging-us-east-021.ovvin.wonet:80',
 ];
 
 $wgJobTypeConf['default'] = [
