@@ -4,11 +4,6 @@ $wgMainCacheType = 'redis';
 $wgMessageCacheType = 'redis';
 $wgCacheDirectory = "/srv/mediawiki/cache/{$wgDBname}";
 
-// ParserCache: write to Redis first (fast, memory-bounded via volatile-lru eviction),
-// then replicate to SQL (durable, full TTL). Reads check Redis first, fall back to SQL.
-// MultiWriteBagOStuff sends the same TTL to both backends; configure Redis with
-// maxmemory-policy: volatile-lru so it evicts parser cache entries under memory pressure
-// while the SQL backend retains them for the full $wgParserCacheExpireTime.
 $wgObjectCaches['parsercache-multiwrite'] = [
 	'class' => MultiWriteBagOStuff::class,
 	'caches' => [
@@ -30,7 +25,7 @@ $wgLanguageConverterCacheType = CACHE_ACCEL;
 
 $wgQueryCacheLimit = 5000;
 
-// 15 days — SQL backend retains for the full duration; Redis evicts earlier via LRU
+// 15 days
 $wgParserCacheExpireTime = 86400 * 15;
 
 // 10 days
@@ -39,7 +34,7 @@ $wgDiscussionToolsTalkPageParserCacheExpiry = 86400 * 10;
 // 3 days
 $wgRevisionCacheExpiry = 86400 * 3;
 
-// 30 days — how long an idle login session survives server-side (core default is 1 hour)
+// 30 days
 $wgObjectCacheSessionExpiry = 86400 * 30;
 
 // 7 days
