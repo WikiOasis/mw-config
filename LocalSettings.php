@@ -832,6 +832,9 @@ $wgConf->settings += [
 	'wgCheckUserSuggestedInvestigationsEnabled' => [
 		'default' => false,
 	],
+    'wgCheckUserUserInfoCardFeatureVisible' => [
+        'default' => true,
+    ],
 
 	// Citoid
 	'wgCitoidFullRestbaseURL' => [
