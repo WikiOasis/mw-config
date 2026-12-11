@@ -830,7 +830,7 @@ $wgConf->settings += [
 		'default' => true,
 	],
 	'wgCheckUserSuggestedInvestigationsEnabled' => [
-		'default' => false,
+		'default' => true,
 	],
     'wgCheckUserUserInfoCardFeatureVisible' => [
         'default' => true,
