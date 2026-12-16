@@ -1598,6 +1598,7 @@ $wgConf->settings += [
 			],
 			'user' => [
 				'edit' => true,
+                'userrights-limited' => true,
 				'mwoauthmanagemygrants' => true,
 				'user' => true,
 			],
