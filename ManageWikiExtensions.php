@@ -1399,6 +1399,11 @@ $wgManageWikiExtensions = [
 				'visualeditor',
 			],
 		],
+		'install' => [
+			'sql' => [
+				'mws_category_index' => "$IP/vendor/mwstake/mediawiki-component-commonwebapis/sql/mysql/mws_category_index.sql",
+			],
+		],
 		'section' => 'specialpages',
 	],
 	'featuredfeeds' => [
