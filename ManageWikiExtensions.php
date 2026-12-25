@@ -1416,7 +1416,7 @@ $wgManageWikiExtensions = [
 		'requires' => [],
 		'install' => [
 			'sql' => [
-				'flaggedpages' => "$IP/extensions/FlaggedRevs/backend/schema/mysql/tables-generated.sql",
+				'flaggedpages' => "$IP/extensions/FlaggedRevs/includes/backend/schema/mysql/tables-generated.sql",
 			],
 			'permissions' => [
 				'editor' => [
@@ -3003,7 +3003,7 @@ $wgManageWikiExtensions = [
 		'requires' => [],
 		'install' => [
 			'sql' => [
-				'titlekey' => "$IP/extensions/TitleKey/sql/titlekey.sql"
+				'titlekey' => "$IP/extensions/TitleKey/db_patches/tables-generated.sql"
 			],
 			'mwscript' => [
 				"$IP/extensions/TitleKey/maintenance/rebuildTitleKeys.php" => []
