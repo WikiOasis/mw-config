@@ -1882,7 +1882,7 @@ $wgConf->settings += [
 	'wgMWOAuthSecureTokenTransfer' => [
 		'default' => true,
 	],
-	'$wgMWOAuthSharedUserIDs' => [
+	'wgMWOAuthSharedUserIDs' => [
 		'default' => true,
 	],
 	'wgMWOAuthSharedUserSource' => [
