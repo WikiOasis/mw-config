@@ -23,6 +23,7 @@ if ( !defined( 'MW_ENTRY_POINT' ) ) {
 
 error_reporting( E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR );
 ini_set( 'memory_limit', '256M' );
+ini_set( 'pcre.backtrack_limit', '2500000' );
 $wgMemoryLimit = '256M';
 
 require_once "/srv/mediawiki/config/PrivateSettings.php";
