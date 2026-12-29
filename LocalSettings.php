@@ -1874,6 +1874,29 @@ $wgConf->settings += [
 		],
 	],
 
+    // Restricted groups
+    'wgRestrictedGroups' =>[
+        'default' => [
+            'checkuser' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true ],
+            'suppress' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+            'steward' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+            'temporary-account-viewer' => [
+                'memberConditions' => [
+                    '&',
+                    APCOND_EMAILCONFIRMED,
+                    [APCOND_AGE, 86400 * 30],
+                ],
+                'demote' => true
+            ],
+        ],
+        '+metawiki' => [
+            'electionadmin' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+            'global-sysop' => [ 'memberConditions' => ['oath.has_2fa']],
+            'safety' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+            'tech' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+        ],
+    ],
+
 	// OAuth
 	'wgMWOAuthCentralWiki' => [
 		'default' => 'metawiki',
