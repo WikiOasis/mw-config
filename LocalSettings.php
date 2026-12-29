@@ -208,6 +208,12 @@ $wgConf->settings += [
 	'wgHTTPTimeout' => [
 		'default' => 3,
 	],
+	'wgHTTPMaxTimeout' => [
+		'default' => 3600,
+	],
+	'wgHTTPMaxConnectTimeout' => [
+		'default' => 60,
+	],
 
 	// mail
 	'wgEnableEmail' => [
