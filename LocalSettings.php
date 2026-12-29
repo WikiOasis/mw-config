@@ -1877,7 +1877,7 @@ $wgConf->settings += [
 	// OAuth
 	'wgMWOAuthCentralWiki' => [
 		'default' => 'metawiki',
-	'beta' => 'metawikibeta',
+	    'beta' => 'metawikibeta',
 	],
 	'wgMWOAuthSecureTokenTransfer' => [
 		'default' => true,
