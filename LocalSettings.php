@@ -1880,6 +1880,7 @@ $wgConf->settings += [
             'checkuser' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true ],
             'suppress' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
             'steward' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
+            'safety' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
             'temporary-account-viewer' => [
                 'memberConditions' => [
                     '&',
@@ -1892,7 +1893,6 @@ $wgConf->settings += [
         '+metawiki' => [
             'electionadmin' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
             'global-sysop' => [ 'memberConditions' => ['oath.has_2fa']],
-            'safety' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
             'tech' => [ 'memberConditions' => ['oath.has_2fa'], 'demote' => true],
         ],
     ],
