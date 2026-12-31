@@ -2552,6 +2552,11 @@ $wgManageWikiExtensions = [
 		'linkPage' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:PageProperties',
 		'conflicts' => false,
 		'requires' => [],
+		'install' => [
+			'sql' => [
+				'pageproperties_pageproperties' => "$IP/extensions/PageProperties/mysql/pageproperties_pageproperties.sql",
+			],
+		],
 		'section' => 'other',
 	],
 	'twocolconflict' => [
