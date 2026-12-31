@@ -3117,6 +3117,18 @@ $wgAWSRepoZones['dumps-backup'] = [
 	'path' => '/dumps',
 ];
 
+$wgAWSRepoZones['phonos-render'] = [
+	'container' => 'phonos-render',
+	'path' => '/phonos-render',
+	'isPublic' => true,
+];
+
+$wgAWSRepoZones['timeline-render'] = [
+	'container' => 'timeline-render',
+	'path' => '/timeline',
+	'isPublic' => true,
+];
+
 $wgUserProfileV2UseGlobalAvatars = true;
 $wgUserProfileGlobalUploadBaseUrl = "https://cdn.wikioasis.org/upv2avatars/";
 
