@@ -29,6 +29,26 @@ $wgHooks['CreateWikiCreationExtraFields'][] = 'WikiOasisFunctions::onCreateWikiC
 $wgHooks['CreateWikiCreation'][] = 'WikiOasisFunctions::onCreateWikiCreation';
 $wgHooks['wfShellWikiCmd'][] = 'WikiOasisFunctions::onWfShellWikiCmd';
 
+// Skins add preferences whose hide-if reads 'skin', which $wgHiddenPrefs may remove.
+$wgExtensionFunctions[] = static function () {
+	global $wgHiddenPrefs;
+
+	if ( !in_array( 'skin', $wgHiddenPrefs, true ) ) {
+		return;
+	}
+
+	MediaWikiServices::getInstance()->getHookContainer()->register(
+		'GetPreferences',
+		static function ( $user, &$preferences ) {
+			foreach ( $preferences as &$preference ) {
+				if ( in_array( 'skin', (array)( $preference['hide-if'] ?? [] ), true ) ) {
+					unset( $preference['hide-if'] );
+				}
+			}
+		}
+	);
+};
+
 wfLoadExtensions( [
 	'CentralAuth',
 	'GlobalBlocking',
