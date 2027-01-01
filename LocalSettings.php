@@ -1613,6 +1613,8 @@ $wgConf->settings += [
 			],
 			'electionadmin' => [
 				'securepoll-create-poll' => true,
+				'securepoll-edit-poll' => true,
+				'securepoll-view-voter-pii => true,
 			],
 			'global-sysop' => [
 				'globalblock' => true,
