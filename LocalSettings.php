@@ -2164,6 +2164,7 @@ $wgConf->settings += [
 					'title-message' => 'wikioasis-spring-step-route',
 					'description-message' => 'wikioasis-spring-step-route-desc',
 					'icon' => 'cdxIconLightbulb',
+					'required' => true,
 				],
 			],
 			'template' => [
