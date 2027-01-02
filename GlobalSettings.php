@@ -161,6 +161,13 @@ if ( $wi->isAnyOfExtensionsActive( 'StandardDialogs', 'EnhancedUpload' ) ) {
 	wfLoadExtension( 'OOJSPlus' );
 }
 
+// Core rejects digits in collation names, so 'uca-es-419' needs mapping to Spanish.
+$wgHooks['Collation::factory'][] = static function ( string $collationName, &$collationObject ): void {
+	if ( $collationName === 'uca-es-419' ) {
+		$collationObject = MediaWikiServices::getInstance()->getCollationFactory()->makeCollation( 'uca-es' );
+	}
+};
+
 if ( $wi->isExtensionActive( 'PortableInfobox' ) ) {
 	// incompatible with Parsoid, tracking in T89
 	$wgParserMigrationEnableParsoidDiscussionTools = false;
